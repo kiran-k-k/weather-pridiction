@@ -12,6 +12,20 @@ const ML_API_URL = process.env.ML_API_URL || 'http://localhost:5001';
 app.use(cors());
 app.use(express.json());
 
+// Root status endpoint to confirm server health and list endpoints
+app.get('/', (req, res) => {
+  res.json({ 
+    status: 'AetherCast Express API is running successfully', 
+    endpoints: [
+      '/api/weather/search', 
+      '/api/weather/forecast', 
+      '/api/history', 
+      '/api/favorites', 
+      '/api/ml-metrics'
+    ] 
+  });
+});
+
 // Helper function to get day of year
 function getDayOfYear(date) {
   const start = new Date(date.getFullYear(), 0, 0);
