@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://weather-pridiction.onrender.com/api/:path*"
+    }
+  ]
+}
