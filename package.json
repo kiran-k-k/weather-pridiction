@@ -1,0 +1,17 @@
+{
+  "name": "weather-prediction-app",
+  "version": "1.0.0",
+  "description": "Weather Prediction Web Application with Machine Learning models",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "ml:setup": "python3 -m venv ml/venv && ./ml/venv/bin/pip install -r ml/requirements.txt",
+    "ml:train": "./ml/venv/bin/python ml/train.py",
+    "ml:run": "./ml/venv/bin/python ml/app.py",
+    "backend:run": "cd backend && npm start",
+    "frontend:run": "cd frontend && npm run dev",
+    "dev": "npx concurrently \"npm run ml:run\" \"npm run backend:run\" \"npm run frontend:run\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

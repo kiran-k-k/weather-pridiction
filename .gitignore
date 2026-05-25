@@ -1,0 +1,16 @@
+# Node dependencies
+node_modules/
+dist/
+
+# Python Virtual Environment
+ml/venv/
+__pycache__/
+*.pyc
+
+# Local Database
+database.db
+
+# Environments / Configs
+.env
+.env.local
+.DS_Store
